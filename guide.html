@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>房型與入住須知查詢 - 沫沫寵物住宿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c89d6c;
+      --primary-dark: #a67c4e;
+      --bg: #faf7f2;
+      --card-bg: #ffffff;
+      --text-main: #2f2a26;
+      --text-muted: #6e655f;
+      --border: #ebe3d8;
+      --shadow: 0 10px 30px rgba(47, 42, 38, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 36px 20px 64px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: #f4ece1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    .info-box {
+      padding: 22px;
+      background: #fdfaf5;
+      border: 1px solid #e6dacb;
+      border-radius: 16px;
+    }
+
+    .info-box h2 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .info-box p {
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .info-box ul {
+      padding-left: 20px;
+      color: var(--text-muted);
+    }
+
+    .info-box li + li {
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="index.html">← 回首頁</a>
+
+    <div class="card">
+      <h1>🔍 房型與入住須知查詢</h1>
+      <p class="subtitle">選擇您想了解的房型或狗狗狀況，立即查看空間介紹與入住準備。</p>
+
+      <label for="topicSelect">請選擇查詢項目</label>
+      <select id="topicSelect">
+        <option value="small">房型介紹：小型犬住宿（400 元／晚）</option>
+        <option value="medium">房型介紹：中型犬住宿（500 元／晚）</option>
+        <option value="large">房型介紹：大型犬住宿（600 元／晚）</option>
+        <option value="cagefree">房型介紹：不關籠空間（800 元／晚）</option>
+        <option value="first">入住須知：第一次外宿／容易緊張的狗狗</option>
+        <option value="prep">入住須知：入住前需要準備什麼物品？</option>
+      </select>
+
+      <div class="info-box" id="infoBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      small: {
+        title: '小型犬住宿（400 元／晚）',
+        desc: '專為體型嬌小的毛孩規劃，安靜、溫暖且有安全感。',
+        items: [
+          '獨立舒適的休息區域，避免被大型犬驚嚇。',
+          '每日定時散步放風，並傳送照片與影片回報。',
+          '若住宿期間需要洗澡，可另外加購（額外收費）。'
+        ]
+      },
+      medium: {
+        title: '中型犬住宿（500 元／晚）',
+        desc: '兼顧活動空間與睡眠品質，讓中型犬自在伸展。',
+        items: [
+          '寬敞透氣的住宿環境，維持乾爽舒適。',
+          '每日安排散步時間，消耗精力更好睡。',
+          '每日傳送生活照片與影片，讓飼主安心。'
+        ]
+      },
+      large: {
+        title: '大型犬住宿（600 元／晚）',
+        desc: '為大型犬保留充裕的轉身與休息空間，住起來不壓迫。',
+        items: [
+          '加大型休息空間，適合大型犬舒展四肢。',
+          '專人每日帶出散步，維持原本的運動習慣。',
+          '定時拍照與錄影回報吃飯、散步狀況。'
+        ]
+      },
+      cagefree: {
+        title: '不關籠空間（800 元／晚）',
+        desc: '像在家裡一樣自由自在，適合習慣自由活動的毛孩。',
+        items: [
+          '全天候溫馨不關籠陪伴，大幅降低焦慮感。',
+          '專人隨時留意狗狗互動與情緒狀態。',
+          '同樣包含每日散步與照片／影片回報。'
+        ]
+      },
+      first: {
+        title: '第一次外宿／容易緊張的狗狗',
+        desc: '別擔心！我們會用溫柔、不趕時間的方式陪毛孩適應。',
+        items: [
+          '建議帶一件有主人味道的小毛巾或舊衣服，能讓狗狗更有安全感。',
+          '入住時請告訴我們狗狗平時的作息、喜歡的零食或害怕的聲音。',
+          '我們會透過照片與影片隨時向您回報適應狀況。'
+        ]
+      },
+      prep: {
+        title: '入住前需要準備什麼物品？',
+        desc: '準備齊全能讓毛孩在住宿期間腸胃與情緒都更穩定：',
+        items: [
+          '狗狗平常吃的飼料（建議依餐數分裝好）。',
+          '習慣使用的牽繩與胸背帶（每日散步會用到）。',
+          '若有固定服用的藥物或保健品，請一併帶來並註明用法。'
+        ]
+      }
+    };
+
+    const selectEl = document.getElementById('topicSelect');
+    const infoBoxEl = document.getElementById('infoBox');
+
+    function renderInfo() {
+      const item = data[selectEl.value];
+      infoBoxEl.innerHTML = `
+        <h2>${item.title}</h2>
+        <p>${item.desc}</p>
+        <ul>${item.items.map(t => `<li>${t}</li>`).join('')}</ul>
+      `;
+    }
+
+    selectEl.addEventListener('change', renderInfo);
+    renderInfo();
+  </script>
+</body>
+</html>

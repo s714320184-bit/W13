@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE 預約住宿單 - 沫沫寵物住宿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c89d6c;
+      --primary-dark: #a67c4e;
+      --bg: #faf7f2;
+      --card-bg: #ffffff;
+      --text-main: #2f2a26;
+      --text-muted: #6e655f;
+      --border: #ebe3d8;
+      --shadow: 0 10px 30px rgba(47, 42, 38, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 36px 20px 64px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: #f4ece1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .output-box {
+      margin-top: 24px;
+      padding: 20px;
+      background: #fdfaf5;
+      border: 1px solid #e6dacb;
+      border-radius: 16px;
+    }
+
+    .output-box pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 600px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="index.html">← 回首頁</a>
+
+    <div class="card">
+      <h1>📝 LINE 預約住宿單</h1>
+      <p class="subtitle">填寫以下資料，就能產生一段整齊的預約訊息，一鍵複製傳給我們！</p>
+
+      <div class="form-group">
+        <label for="dogName">狗狗名字與品種</label>
+        <input id="dogName" type="text" placeholder="例如：豆豆／貴賓犬">
+      </div>
+
+      <div class="form-group">
+        <label for="room">想預約的房型</label>
+        <select id="room">
+          <option value="小型犬住宿（400 元／晚）">小型犬住宿（400 元／晚）</option>
+          <option value="中型犬住宿（500 元／晚）">中型犬住宿（500 元／晚）</option>
+          <option value="大型犬住宿（600 元／晚）">大型犬住宿（600 元／晚）</option>
+          <option value="不關籠空間（800 元／晚）">不關籠空間（800 元／晚）</option>
+        </select>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="checkIn">入住日期</label>
+          <input id="checkIn" type="date">
+        </div>
+        <div class="form-group">
+          <label for="checkOut">退房日期</label>
+          <input id="checkOut" type="date">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bath">是否需要加購洗澡（額外收費）</label>
+        <select id="bath">
+          <option value="不需要洗澡">不需要洗澡</option>
+          <option value="需要加購洗澡">需要加購洗澡</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="note">特殊習慣或備註（選填）</label>
+        <textarea id="note" rows="3" placeholder="例如：怕打雷、一天吃兩餐、需要餵藥等"></textarea>
+      </div>
+
+      <div class="output-box">
+        <pre id="previewText"></pre>
+        <button class="copy-btn" id="copyBtn" type="button">📋 一鍵複製預約訊息</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fields = ['dogName', 'room', 'checkIn', 'checkOut', 'bath', 'note'];
+    const previewEl = document.getElementById('previewText');
+    const copyBtn = document.getElementById('copyBtn');
+
+    function updatePreview() {
+      const dogName = document.getElementById('dogName').value.trim() || '（未填寫）';
+      const room = document.getElementById('room').value;
+      const checkIn = document.getElementById('checkIn').value || '（未選擇）';
+      const checkOut = document.getElementById('checkOut').value || '（未選擇）';
+      const bath = document.getElementById('bath').value;
+      const note = document.getElementById('note').value.trim() || '無';
+
+      previewEl.textContent =
+`您好，我想預約【沫沫寵物住宿】：
+🐶 狗狗名字／品種：${dogName}
+🏡 預約房型：${room}
+📅 入住日期：${checkIn}
+📅 退房日期：${checkOut}
+🛁 洗澡服務：${bath}
+📝 備註事項：${note}`;
+    }
+
+    fields.forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePreview);
+      document.getElementById(id).addEventListener('change', updatePreview);
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(previewEl.textContent);
+        copyBtn.textContent = '✅ 已複製！可以直接貼到 LINE 了';
+        setTimeout(() => {
+          copyBtn.textContent = '📋 一鍵複製預約訊息';
+        }, 2000);
+      } catch {
+        copyBtn.textContent = '請手動選取上方文字複製';
+      }
+    });
+
+    updatePreview();
+  </script>
+</body>
+</html>

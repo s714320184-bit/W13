@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>住宿費用試算 - 沫沫寵物住宿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c89d6c;
+      --primary-dark: #a67c4e;
+      --bg: #faf7f2;
+      --card-bg: #ffffff;
+      --text-main: #2f2a26;
+      --text-muted: #6e655f;
+      --border: #ebe3d8;
+      --shadow: 0 10px 30px rgba(47, 42, 38, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 36px 20px 64px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: #f4ece1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #fdfaf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-dark);
+    }
+
+    .result-box {
+      margin-top: 26px;
+      padding: 22px;
+      background: linear-gradient(135deg, #fdfaf5 0%, #f4ece1 100%);
+      border: 1px solid #e6dacb;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .result-label {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .result-price {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .result-detail {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="index.html">← 回首頁</a>
+
+    <div class="card">
+      <h1>🧮 住宿費用試算</h1>
+      <p class="subtitle">選擇狗狗體型與住宿天數，馬上幫您算出預估費用。</p>
+
+      <div class="form-group">
+        <label for="roomType">選擇房型／體型</label>
+        <select id="roomType">
+          <option value="400">小型犬住宿（400 元／晚）</option>
+          <option value="500">中型犬住宿（500 元／晚）</option>
+          <option value="600">大型犬住宿（600 元／晚）</option>
+          <option value="800">不關籠空間（800 元／晚）</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="nights">住宿晚數</label>
+        <input id="nights" type="number" min="1" max="60" value="1">
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-row" for="addBath">
+          <input id="addBath" type="checkbox">
+          <span>加購洗澡服務（依體型現場報價，此處以範例 +300 元試算）</span>
+        </label>
+      </div>
+
+      <div class="result-box">
+        <div class="result-label">預估總金額</div>
+        <div class="result-price" id="totalPrice">NT$ 400</div>
+        <div class="result-detail" id="priceDetail">1 晚 × 400 元（含每日散步與照片／影片回報）</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const roomTypeEl = document.getElementById('roomType');
+    const nightsEl = document.getElementById('nights');
+    const addBathEl = document.getElementById('addBath');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const priceDetailEl = document.getElementById('priceDetail');
+
+    function calculate() {
+      const rate = Number(roomTypeEl.value);
+      const nights = Math.max(1, Number(nightsEl.value) || 1);
+      const bathFee = addBathEl.checked ? 300 : 0;
+      const total = rate * nights + bathFee;
+
+      totalPriceEl.textContent = `NT$ ${total.toLocaleString()}`;
+      priceDetailEl.textContent = addBathEl.checked
+        ? `${nights} 晚 × ${rate} 元 + 洗澡範例 300 元（含每日散步與照片／影片回報）`
+        : `${nights} 晚 × ${rate} 元（含每日散步與照片／影片回報）`;
+    }
+
+    roomTypeEl.addEventListener('change', calculate);
+    nightsEl.addEventListener('input', calculate);
+    addBathEl.addEventListener('change', calculate);
+    calculate();
+  </script>
+</body>
+</html>
