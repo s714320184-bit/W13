@@ -1,0 +1,8 @@
+{
+  "name": "momo-pet-hotel",
+  "private": true,
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "bcryptjs": "^2.4.3"
+  }
+}

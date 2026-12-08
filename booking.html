@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LINE 預約住宿單 - 沫沫寵物住宿</title>
+  <meta name="description" content="填寫沫沫寵物住宿 LINE 預約單，快速產生完整預約訊息，一鍵複製或直接開啟 LINE 傳送。">
+  <meta property="og:title" content="LINE 預約住宿單 - 沫沫寵物住宿">
+  <meta property="og:description" content="填寫以下資料，就能產生一段整齊的預約訊息，一鍵傳送給我們！">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="photo.png">
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -145,7 +151,13 @@
 </head>
 <body>
   <div class="container">
-    <a class="back-link" href="index.html">← 回首頁</a>
+    <nav class="top-nav">
+      <a href="index.html">首頁</a>
+      <a href="guide.html">房型須知</a>
+      <a href="calc.html">費用試算</a>
+      <a href="booking.html" class="active">LINE 預約</a>
+      <a href="member.html">會員專區</a>
+    </nav>
 
     <div class="card">
       <h1>📝 LINE 預約住宿單</h1>
@@ -192,7 +204,9 @@
 
       <div class="output-box">
         <pre id="previewText"></pre>
+        <div class="error-msg" id="formError"></div>
         <button class="copy-btn" id="copyBtn" type="button">📋 一鍵複製預約訊息</button>
+        <a class="line-btn" id="lineSendBtn" href="#" target="_blank" rel="noopener noreferrer">💬 直接開啟 LINE 傳送</a>
       </div>
     </div>
   </div>
@@ -201,16 +215,85 @@
     const fields = ['dogName', 'room', 'checkIn', 'checkOut', 'bath', 'note'];
     const previewEl = document.getElementById('previewText');
     const copyBtn = document.getElementById('copyBtn');
+    const lineSendBtn = document.getElementById('lineSendBtn');
+    const formErrorEl = document.getElementById('formError');
+
+    function formatDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    const todayStr = formatDate(new Date());
+    const checkInEl = document.getElementById('checkIn');
+    const checkOutEl = document.getElementById('checkOut');
+    checkInEl.min = todayStr;
+    checkOutEl.min = todayStr;
+
+    // 從費用試算頁帶入資料
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('room')) {
+      const roomSelect = document.getElementById('room');
+      const targetRoom = params.get('room');
+      for (const opt of roomSelect.options) {
+        if (opt.value === targetRoom) {
+          roomSelect.value = targetRoom;
+          break;
+        }
+      }
+    }
+    if (params.get('bath')) {
+      document.getElementById('bath').value = params.get('bath');
+    }
+    if (params.get('nights')) {
+      const nights = Math.max(1, Number(params.get('nights')) || 1);
+      const inDate = new Date();
+      const outDate = new Date();
+      outDate.setDate(inDate.getDate() + nights);
+      checkInEl.value = formatDate(inDate);
+      checkOutEl.value = formatDate(outDate);
+    }
+
+    function validateForm() {
+      const dogName = document.getElementById('dogName').value.trim();
+      const checkIn = checkInEl.value;
+      const checkOut = checkOutEl.value;
+
+      if (!dogName) {
+        return '請先填寫「狗狗名字與品種」。';
+      }
+      if (!checkIn || !checkOut) {
+        return '請選擇「入住日期」與「退房日期」。';
+      }
+      if (checkIn < todayStr) {
+        return '入住日期不能選擇過去的日期。';
+      }
+      if (checkOut <= checkIn) {
+        return '退房日期必須晚於入住日期（至少住 1 晚）。';
+      }
+      return '';
+    }
+
+    function showError(msg) {
+      if (msg) {
+        formErrorEl.textContent = `⚠️ ${msg}`;
+        formErrorEl.classList.add('show');
+      } else {
+        formErrorEl.textContent = '';
+        formErrorEl.classList.remove('show');
+      }
+    }
 
     function updatePreview() {
       const dogName = document.getElementById('dogName').value.trim() || '（未填寫）';
       const room = document.getElementById('room').value;
-      const checkIn = document.getElementById('checkIn').value || '（未選擇）';
-      const checkOut = document.getElementById('checkOut').value || '（未選擇）';
+      const checkIn = checkInEl.value || '（未選擇）';
+      const checkOut = checkOutEl.value || '（未選擇）';
       const bath = document.getElementById('bath').value;
       const note = document.getElementById('note').value.trim() || '無';
 
-      previewEl.textContent =
+      const text =
 `您好，我想預約【沫沫寵物住宿】：
 🐶 狗狗名字／品種：${dogName}
 🏡 預約房型：${room}
@@ -218,6 +301,10 @@
 📅 退房日期：${checkOut}
 🛁 洗澡服務：${bath}
 📝 備註事項：${note}`;
+
+      previewEl.textContent = text;
+      lineSendBtn.href = `https://line.me/R/msg/text/?${encodeURIComponent(text)}`;
+      showError('');
     }
 
     fields.forEach(id => {
@@ -226,6 +313,11 @@
     });
 
     copyBtn.addEventListener('click', async () => {
+      const err = validateForm();
+      if (err) {
+        showError(err);
+        return;
+      }
       try {
         await navigator.clipboard.writeText(previewEl.textContent);
         copyBtn.textContent = '✅ 已複製！可以直接貼到 LINE 了';
@@ -234,6 +326,14 @@
         }, 2000);
       } catch {
         copyBtn.textContent = '請手動選取上方文字複製';
+      }
+    });
+
+    lineSendBtn.addEventListener('click', (e) => {
+      const err = validateForm();
+      if (err) {
+        e.preventDefault();
+        showError(err);
       }
     });
 

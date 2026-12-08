@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>沫沫寵物住宿 - 溫馨高級狗狗旅館</title>
+  <meta name="description" content="沫沫寵物住宿提供溫馨、安全、不關籠選項的狗狗旅館服務，每日散步與照片影片回報，讓毛孩像在家一樣自在。">
+  <meta property="og:title" content="沫沫寵物住宿 - 溫馨高級狗狗旅館">
+  <meta property="og:description" content="提供小型犬、中型犬、大型犬與不關籠空間住宿，含每日散步與照片／影片回報。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="photo.png">
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -344,6 +350,13 @@
   <!-- 1. 頂部：品牌介紹與聯絡資訊 -->
   <header>
     <div class="container">
+      <nav class="top-nav" style="justify-content: flex-start;">
+        <a href="index.html" class="active">首頁</a>
+        <a href="guide.html">房型須知</a>
+        <a href="calc.html">費用試算</a>
+        <a href="booking.html">LINE 預約</a>
+        <a href="member.html">會員專區</a>
+      </nav>
       <div class="shop-title-badge">🐾 溫馨高級狗狗住宿</div>
       <h1 class="shop-name">沫沫寵物住宿</h1>
 
@@ -386,6 +399,18 @@
   </header>
 
   <main class="container">
+    <!-- 可愛環境插圖 -->
+    <section style="margin-bottom: 40px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+        <div class="card" style="padding: 12px; overflow: hidden;">
+          <img src="hero-dog.jpg" alt="在溫馨狗狗旅館舒適休息的毛孩" style="width: 100%; height: 240px; object-fit: cover; border-radius: 14px; display: block;">
+        </div>
+        <div class="card" style="padding: 12px; overflow: hidden;">
+          <img src="play-dog.jpg" alt="在陽光遊戲區開心玩耍的狗狗們" style="width: 100%; height: 240px; object-fit: cover; border-radius: 14px; display: block;">
+        </div>
+      </div>
+    </section>
+
     <!-- 2. 住宿房型與價目表 -->
     <section>
       <div class="section-header">
