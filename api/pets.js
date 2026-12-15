@@ -64,6 +64,6 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: '不支援的請求方式' });
   } catch (err) {
     console.error('Pets error:', err);
-    return res.status(500).json({ error: '伺服器發生錯誤，請稍後再試' });
+    return res.status(500).json({ error: '伺服器發生錯誤，請稍後再試', detail: err.message });
   }
 };
